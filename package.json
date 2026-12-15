@@ -1,0 +1,31 @@
+{
+  "name": "studypulse",
+  "version": "1.4.0",
+  "private": true,
+  "description": "StudyPulse \u2014 study tracker with email accounts and Study Pilote, an AI study mentor that reads PDFs and manages your data with your approval.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "esbuild tests/remote.test.js tests/stats.test.js tests/ai-handler.test.js tests/v14.test.js --bundle --platform=node --format=esm --outdir=.testbuild --out-extension:.js=.mjs --log-level=error && for f in remote stats ai-handler v14; do node .testbuild/$f.test.mjs || exit 1; done"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.0",
+    "vite": "^6.0.7",
+    "vite-plugin-pwa": "^0.21.1"
+  }
+}
